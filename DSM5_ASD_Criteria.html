@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSM-5 ASD — Diagnostic Criteria Study Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:         #0f1117;
+    --surface:    #171b26;
+    --surface2:   #1e2334;
+    --border:     #2a3048;
+    --border2:    #3a4060;
+
+    --teal:       #2ec4c4;
+    --teal-dim:   #1a7a7a;
+    --teal-bg:    #0d2f2f;
+
+    --amber:      #f0a830;
+    --amber-dim:  #8a5e10;
+    --amber-bg:   #2a1e08;
+
+    --rose:       #e05a7a;
+    --rose-dim:   #7a2a3a;
+    --rose-bg:    #2a0f18;
+
+    --violet:     #9b7cf4;
+    --violet-dim: #4a3580;
+    --violet-bg:  #1a1230;
+
+    --mint:       #4ecb8e;
+    --mint-dim:   #1e6040;
+    --mint-bg:    #0a1e14;
+
+    --text:       #e4e8f0;
+    --text-dim:   #8892a8;
+    --text-muted: #545e74;
+
+    --a-color:    #1a5c5c;  /* Domain A */
+    --b-color:    #5c3a1a;  /* Domain B */
+    --sp-color:   #3a1a5c;  /* Specifiers */
+
+    --radius:     8px;
+    --radius-lg:  14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a1428 0%, #0d2030 50%, #0a1828 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 300px at 20% 50%, rgba(46,196,196,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 200px at 80% 30%, rgba(155,124,244,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--teal-dim), transparent);
+  }
+  h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  h1 span { color: var(--teal); }
+  .header-sub {
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 22px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* threshold pill row */
+  .threshold-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .threshold-pill {
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid;
+  }
+  .pill-a  { background: rgba(46,196,196,0.12); border-color: var(--teal-dim); color: var(--teal); }
+  .pill-b  { background: rgba(240,168,48,0.12); border-color: var(--amber-dim); color: var(--amber); }
+  .pill-cd { background: rgba(155,124,244,0.12); border-color: var(--violet-dim); color: var(--violet); }
+
+  /* controls bar */
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text-dim);
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--border); color: var(--text); border-color: var(--teal-dim); }
+  .counter {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .counter span { color: var(--teal); font-size: 15px; font-weight: 600; }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 28px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-icon { color: var(--amber); flex-shrink: 0; margin-top: 2px; }
+
+  /* ── DOMAIN HEADER ── */
+  .domain-block { margin-top: 8px; }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border: 1px solid;
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .domain-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background: repeating-linear-gradient(
+      45deg, currentColor 0, currentColor 1px, transparent 0, transparent 50%
+    );
+    background-size: 12px 12px;
+  }
+  .domain-a .domain-header { background: var(--teal-bg); border-color: var(--teal-dim); color: var(--teal); }
+  .domain-b .domain-header { background: var(--amber-bg); border-color: var(--amber-dim); color: var(--amber); }
+  .domain-sp .domain-header { background: var(--violet-bg); border-color: var(--violet-dim); color: var(--violet); }
+
+  .domain-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    opacity: 0.9;
+    width: 36px;
+    flex-shrink: 0;
+  }
+  .domain-info { flex: 1; }
+  .domain-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .domain-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    opacity: 0.8;
+  }
+  .domain-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 50px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+    opacity: 0.85;
+    background: rgba(0,0,0,0.3);
+  }
+
+  /* ── CRITERIA LIST ── */
+  .criteria-list {
+    border: 1px solid;
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    overflow: hidden;
+  }
+  .domain-a .criteria-list { border-color: var(--teal-dim); }
+  .domain-b .criteria-list { border-color: var(--amber-dim); }
+  .domain-sp .criteria-list { border-color: var(--violet-dim); }
+
+  /* ── CRITERION ITEM ── */
+  .criterion {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+  .criterion:last-child { border-bottom: none; }
+  .criterion.checked { background: #12191a; }
+
+  .criterion-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  .criterion-header:hover { background: rgba(255,255,255,0.02); }
+
+  /* custom checkbox */
+  .check-wrap {
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    width: 20px;
+    height: 20px;
+  }
+  .check-wrap input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .check-box {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    border: 1.5px solid var(--border2);
+    background: var(--surface2);
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .check-wrap input:checked ~ .check-box {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .domain-b .check-wrap input:checked ~ .check-box { background: var(--amber); border-color: var(--amber); }
+  .check-box svg { opacity: 0; transform: scale(0.5); transition: all 0.15s; }
+  .check-wrap input:checked ~ .check-box svg { opacity: 1; transform: scale(1); }
+
+  /* criterion badge */
+  .criterion-badge {
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 50px;
+    border: 1px solid;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .domain-a .criterion-badge { color: var(--teal); border-color: var(--teal-dim); background: rgba(46,196,196,0.08); }
+  .domain-b .criterion-badge { color: var(--amber); border-color: var(--amber-dim); background: rgba(240,168,48,0.08); }
+  .domain-sp .criterion-badge { color: var(--violet); border-color: var(--violet-dim); background: rgba(155,124,244,0.08); }
+
+  .criterion-text { flex: 1; }
+  .criterion-label {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+  .criterion-summary {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* expand toggle */
+  .expand-toggle {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    margin-top: 4px;
+    transition: transform 0.22s;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-family: 'DM Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .criterion-header:hover .expand-toggle { border-color: var(--border2); color: var(--text-dim); }
+  .criterion.open .expand-toggle .arrow { transform: rotate(180deg); }
+  .arrow { display: inline-block; transition: transform 0.22s; }
+
+  /* hook panel */
+  .hook-panel {
+    display: none;
+    padding: 0 18px 18px 52px;
+    animation: slideIn 0.2s ease;
+  }
+  .criterion.open .hook-panel { display: block; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hook-inner {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .hook-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+  }
+  .hook-text {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+  .hook-text strong { color: var(--text); font-weight: 600; }
+  .hook-text .trap {
+    display: inline-block;
+    background: rgba(224,90,122,0.12);
+    border: 1px solid rgba(224,90,122,0.25);
+    color: var(--rose);
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    margin-right: 4px;
+  }
+  .hook-text .new {
+    display: inline-block;
+    background: rgba(78,203,142,0.12);
+    border: 1px solid rgba(78,203,142,0.25);
+    color: var(--mint);
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    margin-right: 4px;
+  }
+
+  /* ── EXAMPLES ROW ── */
+  .examples-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .examples-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .examples-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--text-dim);
+    padding: 3px 9px;
+    border-radius: 50px;
+  }
+
+  /* ── SEVERITY BANDS ── */
+  .severity-section { margin-top: 8px; }
+  .severity-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+  .severity-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .sev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sev-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .sev-1::before { background: var(--mint); }
+  .sev-2::before { background: var(--amber); }
+  .sev-3::before { background: var(--rose); }
+  .sev-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .sev-1 .sev-level { color: var(--mint); }
+  .sev-2 .sev-level { color: var(--amber); }
+  .sev-3 .sev-level { color: var(--rose); }
+  .sev-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .sev-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .sev-note {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ── INFO CARDS ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-dim);
+  }
+  .info-card.full { grid-column: 1 / -1; }
+  .info-card h3 {
+    font-size: 12.5px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .info-card strong { color: var(--text); }
+  .info-card .highlight {
+    display: inline-block;
+    background: rgba(46,196,196,0.1);
+    border: 1px solid var(--teal-dim);
+    color: var(--teal);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+  .info-card .removed {
+    display: inline-block;
+    background: rgba(224,90,122,0.1);
+    border: 1px solid var(--rose-dim);
+    color: var(--rose);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+  .info-card .added {
+    display: inline-block;
+    background: rgba(78,203,142,0.1);
+    border: 1px solid var(--mint-dim);
+    color: var(--mint);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ── COMPARISON TABLE (DSM-IV → DSM-5) ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .compare-table th {
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border2);
+    color: var(--text-dim);
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { font-weight: 500; color: var(--text-muted); width: 28%; }
+  .compare-table .old-val { color: var(--rose-dim); font-family: 'DM Mono', monospace; font-size: 12px; }
+  .compare-table .new-val { color: var(--teal); font-family: 'DM Mono', monospace; font-size: 12px; }
+
+  /* ── SPECIFIERS LIST ── */
+  .spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .spec-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .spec-list li::before {
+    content: '›';
+    color: var(--violet);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 15px;
+  }
+  .spec-list li strong { color: var(--text); }
+
+  /* ── SELF-TEST ── */
+  .self-test {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 22px 18px;
+    margin-top: 8px;
+  }
+  .self-test-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .self-test-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .progress-bar-wrap {
+    width: 160px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--mint));
+    border-radius: 2px;
+    transition: width 0.35s ease;
+    width: 0%;
+  }
+
+  .test-items { display: flex; flex-direction: column; gap: 3px; }
+  .test-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.12s;
+    user-select: none;
+    position: relative;
+  }
+  .test-item:hover { background: rgba(255,255,255,0.025); }
+  .test-item.test-checked { background: rgba(46,196,196,0.04); }
+  .test-item.test-checked.domain-b-item { background: rgba(240,168,48,0.04); }
+
+  .test-check {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.15s;
+    background: var(--surface2);
+  }
+  .test-item.test-checked .test-check {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .test-item.test-checked.domain-b-item .test-check {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .test-check svg { opacity: 0; transition: opacity 0.15s; }
+  .test-item.test-checked .test-check svg { opacity: 1; }
+
+  .test-domain-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 50px;
+    border: 1px solid;
+    flex-shrink: 0;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .tag-a { color: var(--teal); border-color: var(--teal-dim); background: rgba(46,196,196,0.07); }
+  .tag-b { color: var(--amber); border-color: var(--amber-dim); background: rgba(240,168,48,0.07); }
+
+  .test-text {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .test-item.test-checked .test-text { color: var(--text-muted); }
+  .test-text strong { color: var(--text); font-weight: 600; }
+
+  .test-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+  }
+
+  /* bottom cert */
+  .cert-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .cert-check-wrap { position: relative; width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+  .cert-check-wrap input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; }
+  .cert-box {
+    position: absolute; inset: 0;
+    border-radius: 5px;
+    border: 1.5px solid var(--border2);
+    background: var(--surface2);
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cert-check-wrap input:checked ~ .cert-box { background: var(--mint); border-color: var(--mint); }
+  .cert-box svg { opacity: 0; transform: scale(0.5); transition: all 0.15s; }
+  .cert-check-wrap input:checked ~ .cert-box svg { opacity: 1; transform: scale(1); }
+  .cert-text { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+  .cert-text strong { color: var(--text); }
+
+  /* ── MEMORY HOOK ── */
+  .memory-hook {
+    background: linear-gradient(135deg, #0d2232, #0f1520);
+    border: 1px solid #1e3050;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 8px;
+  }
+  .mem-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .mem-formula {
+    font-family: 'DM Mono', monospace;
+    font-size: 13.5px;
+    color: var(--teal);
+    line-height: 2;
+    letter-spacing: 0.02em;
+  }
+  .mem-formula .sep { color: var(--text-muted); margin: 0 6px; }
+  .mem-formula .part-a { color: var(--teal); }
+  .mem-formula .part-b { color: var(--amber); }
+  .mem-formula .part-sp { color: var(--violet); }
+  .mem-formula .part-note { color: var(--text-dim); font-size: 12px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 18px 0 10px;
+    border-top: 1px solid var(--border);
+    max-width: 860px;
+    margin: 0 auto;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .severity-cards { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .info-card.full { grid-column: 1; }
+    .hook-panel { padding-left: 18px; }
+  }
+
+  /* print */
+  @media print {
+    body { background: #fff; color: #000; }
+    .header { background: #1a1a2e !important; }
+    .btn, .controls { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+═══════════════════════════════════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">DSM-5-TR · APA 2022 · Davey 2021 · Powell 2021</div>
+    <h1><span>ASD</span> — Autistic Spectrum Disorder<br>Diagnostic Criteria</h1>
+    <div class="header-sub">Module 11 · Neurodevelopmental Disorders · EXAM STUDY SHEET</div>
+
+    <div class="threshold-row">
+      <div class="threshold-pill pill-a">Domain A — ALL 3 required</div>
+      <div class="threshold-pill pill-b">Domain B — ≥ 2 of 4 required</div>
+      <div class="threshold-pill pill-cd">Criteria C + D + E also required</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" onclick="expandAll()">Expand all hooks</button>
+      <button class="btn" onclick="collapseAll()">Collapse</button>
+      <button class="btn" onclick="clearChecks()">Clear checks</button>
+      <div class="counter"><span id="recall-count">0</span> / 7 recalled</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════ -->
+<div class="main">
+
+  <!-- ALERT -->
+  <div class="alert">
+    <span class="alert-icon">⚠</span>
+    <div>
+      <strong style="color: var(--text)">Minimum for diagnosis:</strong>
+      All 3 Domain A criteria <em>plus</em> at least 2 of 4 Domain B criteria <em>plus</em> Criteria C, D, and E — all must be present.
+      Severity is rated separately for Domain A and Domain B (Levels 1–3).
+    </div>
+  </div>
+
+  <!-- ════════════════════
+       DOMAIN A
+  ════════════════════ -->
+  <div class="domain-block domain-a">
+    <div class="domain-header">
+      <div class="domain-letter">A</div>
+      <div class="domain-info">
+        <div class="domain-title">Persistent deficits in social communication and social interaction</div>
+        <div class="domain-sub">Across multiple contexts — not explained by general developmental delay</div>
+      </div>
+      <div class="domain-badge">ALL 3 REQUIRED</div>
+    </div>
+    <div class="criteria-list">
+
+      <!-- A1 -->
+      <div class="criterion" id="cr-a1">
+        <div class="criterion-header" onclick="toggle('cr-a1')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">A1</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Deficits in social-emotional reciprocity</div>
+            <div class="criterion-summary">Abnormal social approach, failure of back-and-forth conversation, reduced sharing of interests or emotions</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Reciprocity is the key word.</strong> Social interaction is not one-directional — it requires giving and receiving. A1 captures the failure of that fundamental exchange. In high-functioning ASD, the individual may <em>want</em> to interact but cannot sustain the back-and-forth rhythm of normal social conversation — they may monologue, talk at rather than with others, or fail to detect when a conversation has ended.<br><br>
+              This is distinct from shyness or introversion: the <strong>quality</strong> of social engagement is impaired, not just the quantity. Link to <strong>ToM deficit</strong>: without automatic mentalising, the individual cannot track the other person's mental state and adjust their behaviour accordingly — making reciprocal exchange extremely difficult.
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Abnormal social approach</span>
+                <span class="chip">Failed back-and-forth conversation</span>
+                <span class="chip">Reduced sharing of interests</span>
+                <span class="chip">Failure to initiate / respond to social interaction</span>
+                <span class="chip">Reduced emotional sharing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A2 -->
+      <div class="criterion" id="cr-a2">
+        <div class="criterion-header" onclick="toggle('cr-a2')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">A2</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Deficits in nonverbal communicative behaviours</div>
+            <div class="criterion-summary">Poorly integrated verbal/nonverbal comms, abnormal eye contact, deficits in gestures and facial expressions</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Communication is more than words.</strong> A2 captures the nonverbal layer — the eye contact, body language, gestures, and facial expressions that neurotypical individuals use automatically and unconsciously. In ASD, verbal and nonverbal channels are <em>poorly integrated</em>: an individual may say appropriate words but with mismatched facial expression, or maintain eye contact without using it as an information channel.<br><br>
+              <span class="trap">EXAM TRAP</span> Poor eye contact alone is not diagnostic — it must be understood in context. Some autistic individuals learn to make eye contact through <strong>camouflaging</strong> and therefore appear to pass this criterion on surface observation. Probe <em>subjective experience</em>: does the eye contact feel natural or is it a learned performance?
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Poorly integrated verbal + nonverbal</span>
+                <span class="chip">Abnormal eye contact</span>
+                <span class="chip">Abnormal body language</span>
+                <span class="chip">Deficits in understanding gestures</span>
+                <span class="chip">Total absence of facial expression</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A3 -->
+      <div class="criterion" id="cr-a3">
+        <div class="criterion-header" onclick="toggle('cr-a3')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">A3</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Deficits in developing, maintaining, and understanding relationships</div>
+            <div class="criterion-summary">Difficulties adjusting behaviour to social contexts, sharing imaginative play, making friends, absent interest in peers</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Relationships require three distinct skills:</strong> (1) <em>developing</em> them — initiating appropriate contact; (2) <em>maintaining</em> them — sustaining them through reciprocal exchange over time; (3) <em>understanding</em> them — grasping the implicit rules and expectations of different relationship types. ASD can impair any or all three.<br><br>
+              This criterion also captures the <strong>context-adjustment failure</strong>: neurotypical individuals automatically modulate their behaviour depending on whether they are talking to a boss, a close friend, or a stranger. In ASD, this social code-switching is effortful or absent. Note: A3 does not require <em>absence of desire for friendship</em> — many autistic individuals desperately want friends but cannot successfully form or maintain relationships. Desire ≠ ability.
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Difficulties adjusting to context</span>
+                <span class="chip">Difficulties sharing imaginative play</span>
+                <span class="chip">Problems making friends</span>
+                <span class="chip">Absent interest in peers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /domain-a -->
+
+
+  <!-- ════════════════════
+       DOMAIN B
+  ════════════════════ -->
+  <div class="domain-block domain-b">
+    <div class="domain-header">
+      <div class="domain-letter">B</div>
+      <div class="domain-info">
+        <div class="domain-title">Restricted, repetitive patterns of behaviour, interests, or activities</div>
+        <div class="domain-sub">Manifested by at least 2 of the following — currently or by history</div>
+      </div>
+      <div class="domain-badge">≥ 2 OF 4</div>
+    </div>
+    <div class="criteria-list">
+
+      <!-- B1 -->
+      <div class="criterion" id="cr-b1">
+        <div class="criterion-header" onclick="toggle('cr-b1')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">B1</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Stereotyped or repetitive motor movements, use of objects, or speech</div>
+            <div class="criterion-summary">Simple motor stereotypies, lining up toys, echolalia, idiosyncratic phrases, hand-flapping</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Three channels: motor, objects, speech.</strong> B1 captures stereotypy across all modalities. Motor stereotypies (hand-flapping, rocking, spinning) are the most visible and typically the earliest. Object stereotypies (lining toys up in invariable order, spinning wheels repeatedly) reflect the same repetitive drive applied to the environment. Speech stereotypies include <strong>echolalia</strong> (immediate repetition of words/sounds just heard) and idiosyncratic phrases used in fixed contexts.<br><br>
+              <span class="trap">EXAM TRAP</span> Echolalia is diagnostically significant as a <em>persistent</em> feature — some echolalia is normal around 18 months in typically developing children. It is the <strong>persistence and pervasiveness</strong> that mark it as clinically significant. Also note: echolalia ≠ pronoun reversal; they are distinct speech features.
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Simple motor stereotypies</span>
+                <span class="chip">Lining up / flipping objects</span>
+                <span class="chip">Echolalia</span>
+                <span class="chip">Idiosyncratic phrases</span>
+                <span class="chip">Hand-flapping / rocking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B2 -->
+      <div class="criterion" id="cr-b2">
+        <div class="criterion-header" onclick="toggle('cr-b2')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">B2</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Insistence on sameness, inflexible adherence to routines, or ritualised patterns</div>
+            <div class="criterion-summary">Extreme distress at small changes, rigid thinking, same route or food every day, ritualized greetings</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Sameness as a coping strategy.</strong> The need for sameness is theoretically explained by both <strong>Monotropism</strong> (Murray et al., 2005) and <strong>Empathising-Systematising theory</strong> (Baron-Cohen): an overwhelming, unpredictable world is made manageable by imposing rigid structure. Routines reduce cognitive load and anxiety. Change disrupts the system the individual has constructed to understand the world.<br><br>
+              The distress at small changes is often extreme and disproportionate to the objective significance of the change — what looks like a trivial alteration (a piece of furniture moved, a route changed) can cause profound dysregulation. This reflects the <strong>systematising drive</strong> rather than oppositional behaviour. Examiners often test whether students can explain <em>why</em> sameness matters, not just that it occurs.
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Extreme distress at small changes</span>
+                <span class="chip">Rigid thinking patterns</span>
+                <span class="chip">Same route / same food daily</span>
+                <span class="chip">Ritualized greetings</span>
+                <span class="chip">Difficulty with transitions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B3 -->
+      <div class="criterion" id="cr-b3">
+        <div class="criterion-header" onclick="toggle('cr-b3')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">B3</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Highly restricted, fixated interests abnormal in intensity or focus</div>
+            <div class="criterion-summary">Strong attachment to unusual objects, excessively circumscribed or perseverative interests</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Intensity and focus are the discriminating features — not the interest itself.</strong> It is not unusual to be interested in trains, statistics, or maps. What marks B3 is the <em>degree</em>: an interest so all-consuming it monopolises attention, dominates conversation, and overrides flexibility. This is explained by <strong>Monotropism</strong>: deep attentional investment in a very narrow interest at the expense of breadth.<br><br>
+              B3 can also be a <strong>diagnostic asset</strong>: the neurodiversity movement and supported employment approaches both leverage focused interests as strengths. Baron-Cohen's <em>Empathising-Systematising</em> theory predicts that high-S individuals will develop intense, systematic interests in rule-governed domains. The content of the interest often matters: objects and systems (trains, weather patterns, software) are more commonly the focus than people.
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Attachment to unusual objects</span>
+                <span class="chip">Excessively circumscribed interest</span>
+                <span class="chip">Perseverative preoccupation</span>
+                <span class="chip">Special interest monopolising conversation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B4 -->
+      <div class="criterion" id="cr-b4">
+        <div class="criterion-header" onclick="toggle('cr-b4')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge">B4</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Hyper- or hyporeactivity to sensory input or unusual sensory interest</div>
+            <div class="criterion-summary">Indifference to pain/temperature, adverse responses to sounds/textures, excessive smelling/touching, visual fascination</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <span class="new">NEW in DSM-5</span> <strong>Sensory criteria were absent from DSM-IV.</strong> This is one of the most important DSM-IV → DSM-5 changes to know. B4 can go in <em>either</em> direction: <strong>hypersensitivity</strong> (adverse reaction to specific textures, sounds, lights — e.g., covers ears at ordinary noise levels) or <strong>hyposensitivity</strong> (apparent indifference to pain or temperature extremes). Both directions reflect atypical sensory processing and can coexist in the same individual across different sensory modalities.<br><br>
+              The neurological basis links to <strong>synaptic pruning failure</strong>: insufficient elimination of excess neural connections leads to local over-connectivity, producing sensory overload. B4 also captures unusual <em>sensory-seeking</em> behaviour — excessive smelling or touching of objects, visual fascination with spinning or lights — which can look like special interests but is sensory in nature. Clinically, B4 is often the criterion most disabling to quality of life.
+            </div>
+            <div class="examples-row">
+              <div class="examples-label">DSM-5 Examples</div>
+              <div class="examples-chips">
+                <span class="chip">Indifference to pain / temperature</span>
+                <span class="chip">Adverse responses to sounds or textures</span>
+                <span class="chip">Excessive smelling / touching objects</span>
+                <span class="chip">Visual fascination with lights / movement</span>
+                <span class="chip">Distress from ordinary sensory input</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /domain-b -->
+
+
+  <!-- ════════════════════
+       CRITERIA C / D / E
+  ════════════════════ -->
+  <div class="domain-block domain-sp">
+    <div class="domain-header">
+      <div class="domain-letter" style="font-size:22px; letter-spacing:-0.03em; width:46px;">C–E</div>
+      <div class="domain-info">
+        <div class="domain-title">Additional required criteria — all three must be met</div>
+        <div class="domain-sub">No exceptions; no severity specifier associated with C, D, or E</div>
+      </div>
+      <div class="domain-badge">ALL 3 REQUIRED</div>
+    </div>
+    <div class="criteria-list">
+
+      <!-- C -->
+      <div class="criterion" id="cr-c">
+        <div class="criterion-header" onclick="toggle('cr-c')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge" style="color:var(--violet);border-color:var(--violet-dim);background:rgba(155,124,244,0.08)">C</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Symptoms present in the early developmental period</div>
+            <div class="criterion-summary">May not fully manifest until social demands exceed capacity, or may be masked by learned strategies in adulthood</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>Criterion C prevents late-onset misdiagnosis.</strong> ASD is a neurodevelopmental condition — it must be present from birth or very early childhood, even if not diagnosed until adulthood. The qualifier "may not fully manifest until social demands exceed limited capacities" is crucial for <strong>late-diagnosed cases</strong> — particularly females and high-functioning individuals who compensate successfully in early childhood but decompensate when social demands increase (secondary school, university, workplace).<br><br>
+              <span class="trap">EXAM TRAP</span> Criterion C does NOT require that the condition was <em>identified</em> in childhood — only that the underlying symptoms were <em>present</em>. An adult diagnosed at age 40 can still meet Criterion C if careful developmental history confirms early symptoms. This is why developmental interview tools like the <strong>ADI-R</strong> (Autism Diagnostic Interview–Revised) are essential — they reconstruct early developmental history.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D -->
+      <div class="criterion" id="cr-d">
+        <div class="criterion-header" onclick="toggle('cr-d')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge" style="color:var(--violet);border-color:var(--violet-dim);background:rgba(155,124,244,0.08)">D</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Symptoms cause clinically significant impairment in functioning</div>
+            <div class="criterion-summary">In social, occupational, or other important areas of current functioning</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>The gateway to clinical significance.</strong> Criterion D distinguishes a DSM-5 disorder from a personality trait, a cognitive style, or neurodiversity without distress. An individual may have many ASD-consistent traits and yet not meet Criterion D if those traits do not cause functional impairment. Conversely, an individual may meet all A and B criteria with severe impairment.<br><br>
+              This criterion is central to the <strong>neurodiversity debate</strong>: critics argue that Criterion D medicalises difference, while clinical advocates argue it is essential to ensure diagnosis-based support reaches those who need it. Note also that impairment may emerge <em>from the interaction</em> between the individual and an unsupportive environment — the severity specifiers reflect this contextual dimension.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E -->
+      <div class="criterion" id="cr-e">
+        <div class="criterion-header" onclick="toggle('cr-e')">
+          <div class="check-wrap">
+            <input type="checkbox" onchange="updateCount()">
+            <div class="check-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="criterion-badge" style="color:var(--violet);border-color:var(--violet-dim);background:rgba(155,124,244,0.08)">E</div>
+          <div class="criterion-text">
+            <div class="criterion-label">Not better explained by intellectual disability or global developmental delay</div>
+            <div class="criterion-summary">ASD and ID can co-occur; to give both diagnoses, social communication must be below that expected for general developmental level</div>
+          </div>
+          <div class="expand-toggle">hook <span class="arrow">▾</span></div>
+        </div>
+        <div class="hook-panel">
+          <div class="hook-inner">
+            <div class="hook-label">Exam hook</div>
+            <div class="hook-text">
+              <strong>ASD ≠ intellectual disability — but the two commonly co-occur.</strong> DSM-5 explicitly allows comorbid ASD + intellectual disability. To give both diagnoses, the <em>social communication deficits</em> must be <em>in excess of</em> what would be expected given the individual's general developmental level. In other words, the social difficulties cannot be fully explained by the intellectual disability alone.<br><br>
+              <span class="trap">EXAM TRAP</span> Students often write that ASD cannot co-occur with ID. This is wrong. The correct position: ASD and ID frequently co-occur, and both can be diagnosed when social deficits exceed the developmental level. The important specifier to know: <strong>"With or without accompanying intellectual impairment"</strong> — this is coded separately and is one of the DSM-5 ASD specifiers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /domain-sp -->
+
+
+  <!-- ════════════════════
+       SEVERITY SPECIFIERS
+  ════════════════════ -->
+  <div class="severity-section">
+    <div class="severity-label">Severity specifiers — rated separately for Domain A and Domain B</div>
+    <div class="severity-cards">
+      <div class="sev-card sev-1">
+        <div class="sev-level">LEVEL 1</div>
+        <div class="sev-title">Requiring Support</div>
+        <div class="sev-desc">Without support, noticeable deficits in social communication. Some difficulty initiating social interactions; atypical or unsuccessful responses. Inflexibility of behaviour causes interference with functioning in at least one context.</div>
+        <div class="sev-note">Often first clinical presentation in high-functioning ASD; frequently masked or compensated.</div>
+      </div>
+      <div class="sev-card sev-2">
+        <div class="sev-level">LEVEL 2</div>
+        <div class="sev-title">Requiring Substantial Support</div>
+        <div class="sev-desc">Marked deficits in verbal and nonverbal social communication even with support in place. Limited initiation of social interaction; reduced or abnormal responses. Inflexibility of behaviour and difficulty coping with change apparent to casual observer.</div>
+        <div class="sev-note">Difficulties apparent across multiple settings; generally cannot be masked.</div>
+      </div>
+      <div class="sev-card sev-3">
+        <div class="sev-level">LEVEL 3</div>
+        <div class="sev-title">Requiring Very Substantial Support</div>
+        <div class="sev-desc">Severe deficits in verbal and nonverbal social communication causing very marked impairments. Very limited initiation of social interaction and minimal response to others. Extreme difficulty coping with change; pervasive distress when disrupted.</div>
+        <div class="sev-note">Often associated with significant intellectual disability and absent or very limited functional speech.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════
+       INFO CARDS
+  ════════════════════ -->
+  <div class="info-grid">
+
+    <div class="info-card">
+      <h3>DSM-IV → DSM-5 Key Changes</h3>
+      <table class="compare-table">
+        <tr><th>Feature</th><th>DSM-IV</th><th>DSM-5</th></tr>
+        <tr>
+          <td>Structure</td>
+          <td class="old-val">4 separate diagnoses</td>
+          <td class="new-val">Single ASD spectrum</td>
+        </tr>
+        <tr>
+          <td>Asperger's</td>
+          <td class="old-val">Separate diagnosis</td>
+          <td class="new-val">Absorbed into ASD + specifier</td>
+        </tr>
+        <tr>
+          <td>Domains</td>
+          <td class="old-val">3 (added comms separately)</td>
+          <td class="new-val">2 (A + B)</td>
+        </tr>
+        <tr>
+          <td>Sensory criteria</td>
+          <td class="old-val">Absent</td>
+          <td class="new-val">Added as B4</td>
+        </tr>
+        <tr>
+          <td>Severity</td>
+          <td class="old-val">No severity specifiers</td>
+          <td class="new-val">Levels 1–3 per domain</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <h3>Diagnostic Specifiers</h3>
+      <ul class="spec-list">
+        <li><strong>With / without accompanying intellectual impairment</strong> — ASD + ID can be co-diagnosed</li>
+        <li><strong>With / without accompanying language impairment</strong> — specify current verbal level</li>
+        <li><strong>Associated with a known medical / genetic condition</strong> — e.g., tuberous sclerosis, fragile X</li>
+        <li><strong>Associated with another neurodevelopmental, mental, or behavioural disorder</strong> — e.g., ADHD (50% comorbidity)</li>
+        <li><strong>With catatonia</strong> — if catatonia criteria are met; use additional code</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>The 4 Abolished DSM-IV Subtypes</h3>
+      <div style="font-size:13.5px; color: var(--text-dim); line-height:1.65">
+        DSM-IV (1994) distinguished: <span class="removed">Autistic Disorder</span> · <span class="removed">Asperger's Disorder</span> · <span class="removed">Childhood Disintegrative Disorder</span> · <span class="removed">PDD-NOS</span>. All collapsed into a single <span class="added">ASD</span> diagnosis in DSM-5 (2013), reflecting the scientific consensus that these were not reliably distinct categories but points on a continuous spectrum. Asperger's syndrome remains <em>historically significant</em> but is no longer a DSM-5 diagnosis. Always specify DSM version when discussing these subtypes in exam answers.
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>Diagnostic Gold Standard</h3>
+      <div style="font-size:13.5px; color: var(--text-dim); line-height:1.65">
+        Best practice combines: <strong style="color:var(--teal)">ADOS-2</strong> (Autism Diagnostic Observation Schedule, 2nd ed.) — standardised observational assessment of social communication and interaction in a structured play/conversation session — <em>plus</em> <strong style="color:var(--teal)">ADI-R</strong> (Autism Diagnostic Interview–Revised) — caregiver interview reconstructing developmental history to establish early-onset (Criterion C). Neither instrument alone is sufficient; both together form the accepted gold standard (Davey, 2021).
+      </div>
+    </div>
+
+    <div class="info-card full">
+      <h3>Prevalence, Sex Ratio & Comorbidities</h3>
+      <div style="font-size:13.5px; color: var(--text-dim); line-height:1.7; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        <div>
+          <strong style="color:var(--text)">Prevalence</strong><br>
+          ~1 in 100 (UK, Powell 2021). Up to 1 in 36 (US, CDC 2023). Dramatic rise since 1980s — multifactorial: broadened criteria, greater awareness, possible true increase (associative mating). DSM-5 stricter criteria may now be reducing rates relative to DSM-IV-TR.
+        </div>
+        <div>
+          <strong style="color:var(--text)">Sex Ratio</strong><br>
+          Diagnosed ratio 4:1 male:female. True ratio likely 2:1–3:1 — females systematically underdiagnosed due to subtler presentation, better camouflaging (Attwood's Strategy 3), and diagnostic tools normed on male presentations. 80% of autistic adults experience mental ill health (Powell 2021).
+        </div>
+        <div>
+          <strong style="color:var(--text)">Key Comorbidities</strong><br>
+          ADHD: ~50%. Anxiety disorders: very common at all levels. Depression: especially autistic females. GI dysfunction: ~80%. Sleep problems: ~80% of preschoolers. Tuberous sclerosis: 25–44% also autistic. PCOS: ~10% of autistic females (testosterone link to EMB theory).
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /info-grid -->
+
+
+  <!-- ════════════════════
+       SELF TEST
+  ════════════════════ -->
+  <div class="self-test">
+    <div class="self-test-header">
+      <div class="self-test-title">Quick self-test — can you recall all criteria without looking?</div>
+      <div>
+        <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--text-muted); margin-bottom:4px; text-align:right" id="st-count">0 / 7 recalled</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="st-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="test-items">
+
+      <div class="test-item" onclick="toggleTest(this)" data-domain="a">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-a">A1</div>
+        <div class="test-text"><strong>Deficits in social-emotional reciprocity</strong> — back-and-forth conversation failure, reduced sharing of interests/emotions</div>
+      </div>
+
+      <div class="test-item" onclick="toggleTest(this)" data-domain="a">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-a">A2</div>
+        <div class="test-text"><strong>Deficits in nonverbal communicative behaviours</strong> — abnormal eye contact, body language, gestures, facial expression</div>
+      </div>
+
+      <div class="test-item" onclick="toggleTest(this)" data-domain="a">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-a">A3</div>
+        <div class="test-text"><strong>Deficits in developing, maintaining, understanding relationships</strong> — context-adjustment failure, friendship difficulties</div>
+      </div>
+
+      <div class="test-divider"></div>
+
+      <div class="test-item domain-b-item" onclick="toggleTest(this)" data-domain="b">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-b">B1</div>
+        <div class="test-text"><strong>Stereotyped / repetitive motor movements, objects, or speech</strong> — echolalia, lining toys, hand-flapping, idiosyncratic phrases</div>
+      </div>
+
+      <div class="test-item domain-b-item" onclick="toggleTest(this)" data-domain="b">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-b">B2</div>
+        <div class="test-text"><strong>Insistence on sameness, inflexible adherence to routines</strong> — extreme distress at small changes, same route/food daily</div>
+      </div>
+
+      <div class="test-item domain-b-item" onclick="toggleTest(this)" data-domain="b">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-b">B3</div>
+        <div class="test-text"><strong>Highly restricted, fixated interests</strong> — abnormal in intensity or focus; perseverative preoccupation; monopolises conversation</div>
+      </div>
+
+      <div class="test-item domain-b-item" onclick="toggleTest(this)" data-domain="b">
+        <div class="test-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="test-domain-tag tag-b">B4</div>
+        <div class="test-text"><strong>Hyper- or hyporeactivity to sensory input</strong> — <span style="background:rgba(78,203,142,0.12);border:1px solid rgba(78,203,142,0.25);color:var(--mint);padding:1px 5px;border-radius:4px;font-size:11px;font-family:'DM Mono',monospace">NEW in DSM-5</span> adverse responses to textures/sounds, indifference to pain, sensory-seeking</div>
+      </div>
+
+    </div>
+
+    <div class="cert-row">
+      <div class="cert-check-wrap">
+        <input type="checkbox">
+        <div class="cert-box"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#0f1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="cert-text">I can state the full criteria structure (all A, ≥2 B, + C + D + E), the three severity levels, the key DSM-IV → DSM-5 changes, and why B4 is new — from memory.</div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════
+       MEMORY HOOK
+  ════════════════════ -->
+  <div class="memory-hook">
+    <div class="mem-label">Memory hook — structure at a glance</div>
+    <div class="mem-formula">
+      <span class="part-a">A (3 all)</span>
+      <span class="sep">+</span>
+      <span class="part-b">B (≥2 of 4)</span>
+      <span class="sep">+</span>
+      <span class="part-sp">C + D + E</span>
+      <span class="sep">→</span>
+      <span style="color:var(--text)">ASD diagnosis</span>
+    </div>
+    <div class="mem-formula" style="margin-top:8px; font-size:12.5px; color: var(--text-muted)">
+      <span class="part-a">Social–Comm (3)</span>
+      <span class="sep">·</span>
+      <span class="part-b">Restricted–Repetitive (4, need 2)</span>
+      <span class="sep">·</span>
+      <span class="part-sp">Early onset · Impairment · Not better explained</span>
+    </div>
+    <div class="mem-formula" style="margin-top:10px; font-size:12px; color:var(--amber)">
+      Severity rated separately per domain: Level 1 (support) · Level 2 (substantial) · Level 3 (very substantial)
+    </div>
+    <div class="mem-formula" style="margin-top:8px; font-size:12px; color:var(--mint)">
+      DSM-5 key changes: 4 subtypes → 1 ASD · sensory B4 added · severity specifiers added · Asperger's removed
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  DSM-5-TR (APA, 2022) · Davey (2021) · Powell (2021) · Module 11: Neurodevelopmental Disorders
+  &nbsp;·&nbsp; Print: Ctrl+P / Cmd+P
+</div>
+
+<script>
+  // ── Expand / collapse individual criterion
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // ── Expand / collapse all
+  function expandAll() {
+    document.querySelectorAll('.criterion').forEach(el => el.classList.add('open'));
+  }
+  function collapseAll() {
+    document.querySelectorAll('.criterion').forEach(el => el.classList.remove('open'));
+  }
+
+  // ── Clear all checkboxes
+  function clearChecks() {
+    document.querySelectorAll('.criterion .check-wrap input').forEach(cb => {
+      cb.checked = false;
+      cb.closest('.criterion').classList.remove('checked');
+    });
+    document.querySelectorAll('.test-item').forEach(el => el.classList.remove('test-checked'));
+    document.querySelector('.cert-check-wrap input').checked = false;
+    updateCount();
+    updateSelfTest();
+  }
+
+  // ── Criteria checkbox counter (header)
+  function updateCount() {
+    const total = 7; // A1 A2 A3 B1 B2 B3 B4
+    const checked = document.querySelectorAll('.criterion .check-wrap input:checked').length;
+    document.getElementById('recall-count').textContent = checked;
+
+    // apply checked class to parent
+    document.querySelectorAll('.criterion .check-wrap input').forEach(cb => {
+      cb.closest('.criterion').classList.toggle('checked', cb.checked);
+    });
+  }
+
+  // ── Self-test items
+  function toggleTest(el) {
+    el.classList.toggle('test-checked');
+    updateSelfTest();
+  }
+
+  function updateSelfTest() {
+    const total = 7;
+    const checked = document.querySelectorAll('.test-item.test-checked').length;
+    const pct = (checked / total) * 100;
+    document.getElementById('st-count').textContent = `${checked} / ${total} recalled`;
+    document.getElementById('st-bar').style.width = pct + '%';
+  }
+</script>
+
+</body>
+</html>
